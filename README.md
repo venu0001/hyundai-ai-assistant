@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hyundai Automotive AI Assistant (RAG)
 
-## Getting Started
+AI consultant that answers questions about Hyundai cars using ONLY uploaded PDF brochures.
 
-First, run the development server:
+## Architecture
+- Next.js (App Router): UI + API routes (/api/documents/upload, /api/chat)
+- Supabase: email/password auth, private `brochures` storage bucket, Postgres tables (`documents`, `document_chunks`) and pgvector similarity search
+- Google Gemini API: `gemini-embedding-001` (768-dim embeddings) + a Gemini Flash model for answers
+- Vercel: hosting
 
-```bash
+## Tech Stack
+Next.js, TypeScript, Tailwind CSS, Supabase (@supabase/ssr, @supabase/supabase-js), @google/genai, pdf-parse, react-markdown, remark-gfm, rehype-raw, lucide-react
+
+## Local Setup
+git clone https://github.com/YOUR_USERNAME/hyundai-ai-assistant.git
+cd hyundai-ai-assistant
+npm install
+# create .env.local with the 4 keys below, then:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# open http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+GEMINI_API_KEY
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo Login
+Email: demo@hyundai.com
+Password: Demo@1234
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Live App
+https://YOUR-PROJECT.vercel.app
